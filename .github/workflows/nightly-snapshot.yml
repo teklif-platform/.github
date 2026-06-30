@@ -1,0 +1,33 @@
+name: Nightly Stable Snapshot
+
+on:
+  schedule:
+    - cron: '0 23 * * *'
+  workflow_dispatch:
+
+jobs:
+  snapshot:
+    name: Push main → stable
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Configure git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+      - name: Push main to stable
+        run: |
+          git checkout -B stable origin/main
+          git push origin stable --force
+
+      - name: Create snapshot tag
+        run: |
+          TAG="stable-$(date -u +%Y%m%d)"
+          git tag -f "$TAG"
+          git push origin "$TAG" --force
+        continue-on-error: true

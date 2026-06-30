@@ -1,0 +1,41 @@
+name: "Teknik Görev"
+description: "Refactoring, altyapı, araştırma görevi"
+title: "[TASK] "
+labels: ["type:task"]
+body:
+  - type: dropdown
+    id: initiative
+    attributes:
+      label: "Initiative"
+      options:
+        - "I-1: TeklifApp Core"
+        - "I-2: Marketplace"
+        - "I-3: Infrastructure"
+        - "I-4: Inventra"
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: "Görev Açıklaması"
+      description: "Ne yapılacak ve neden?"
+    validations:
+      required: true
+
+  - type: textarea
+    id: subtasks
+    attributes:
+      label: "Alt Görevler"
+      placeholder: |
+        - [ ] Adım 1
+        - [ ] Adım 2
+        - [ ] Adım 3
+
+  - type: textarea
+    id: definition-of-done
+    attributes:
+      label: "Tamamlanma Kriteri (DoD)"
+      description: "Bu görev ne zaman tamamlanmış sayılır?"
+    validations:
+      required: true

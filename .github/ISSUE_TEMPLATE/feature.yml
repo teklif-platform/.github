@@ -1,0 +1,100 @@
+name: "Yeni Feature"
+description: "Yeni bir özellik talebi"
+title: "[FEATURE] "
+labels: ["type:feature"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Bir özellik talebi oluşturuyorsunuz. Lütfen tüm alanları doldurun.
+
+  - type: dropdown
+    id: initiative
+    attributes:
+      label: "Initiative"
+      options:
+        - "I-1: TeklifApp Core"
+        - "I-2: Marketplace"
+        - "I-3: Infrastructure"
+        - "I-4: Inventra"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: platform
+    attributes:
+      label: "Platform"
+      multiple: true
+      options:
+        - "Backend (BE)"
+        - "Mobile (Flutter)"
+        - "Web (Angular)"
+        - "Database"
+        - "Infrastructure"
+    validations:
+      required: true
+
+  - type: textarea
+    id: user-story
+    attributes:
+      label: "User Story"
+      description: "...olarak ... istiyorum"
+      placeholder: "Temsilci olarak teklifi PDF olarak indirebilmek istiyorum."
+    validations:
+      required: true
+
+  - type: textarea
+    id: be-tasks
+    attributes:
+      label: "Backend Tasks"
+      description: "API endpoint, command, query, service değişiklikleri"
+      placeholder: |
+        - [ ] Command/Query oluştur
+        - [ ] Controller endpoint ekle
+        - [ ] Servis implementasyonu
+
+  - type: textarea
+    id: mobile-tasks
+    attributes:
+      label: "Mobile Tasks (Flutter)"
+      description: "Flutter ekran, widget, servis değişiklikleri"
+      placeholder: |
+        - [ ] Ekran oluştur
+        - [ ] API bağlantısı
+        - [ ] UI state yönetimi
+
+  - type: textarea
+    id: web-tasks
+    attributes:
+      label: "Web Tasks (Angular)"
+      description: "Angular sayfa, component, servis değişiklikleri"
+
+  - type: textarea
+    id: db-tasks
+    attributes:
+      label: "Database Tasks"
+      description: "Migration, tablo değişiklikleri"
+      placeholder: |
+        - [ ] Migration ekle
+        - [ ] Index ekle
+
+  - type: textarea
+    id: test-tasks
+    attributes:
+      label: "Test Tasks"
+      placeholder: |
+        - [ ] Unit test
+        - [ ] Integration test
+        - [ ] E2E test
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: "Öncelik"
+      options:
+        - "priority:critical"
+        - "priority:high"
+        - "priority:med"
+        - "priority:low"
+    validations:
+      required: true
